@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SmartChef AI - Your AI-powered personal cooking assistant. Get personalized daily meal plans, grocery lists, nutrition scores, and budget analysis powered by Gemini AI.">
+    <meta property="og:title" content="SmartChef AI - Personalized Meal Planning">
+    <meta property="og:description" content="AI-powered cooking plans tailored to your budget, preferences, and available ingredients.">
+    <title>SmartChef AI - Personalized Meal Planning</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-gradient-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Header / Nav -->
+    <header class="header" id="header">
+        <nav class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="20" r="20" fill="url(#logoGrad)"/>
+                        <path d="M12 28 C12 28, 14 18, 20 16 C26 18, 28 28, 28 28" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                        <path d="M20 16 L20 10" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M16 12 C16 12, 18 10, 20 10 C22 10, 24 12, 24 12" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        <path d="M14 28 L26 28" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#FF6B6B"/>
+                                <stop offset="100%" stop-color="#FF8E53"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">SmartChef <span class="logo-ai">AI</span></span>
+            </div>
+            <div class="nav-actions">
+                <div class="api-status" id="apiStatus">
+                    <div class="status-dot"></div>
+                    <span>AI Ready</span>
+                </div>
+                <button class="btn-config" id="configBtn" title="API Configuration">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- API Config Modal -->
+    <div class="modal-overlay" id="configModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>🔑 API Configuration</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc">Enter your Google Gemini API key to enable AI-powered meal planning.</p>
+                <div class="input-group">
+                    <label for="apiKeyInput">Gemini API Key</label>
+                    <div class="input-with-icon">
+                        <input type="password" id="apiKeyInput" placeholder="AIza...your-key-here" autocomplete="off">
+                        <button class="toggle-visibility" id="toggleKey">
+                            <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <a href="https://aistudio.google.com/app/apikey" target="_blank" class="get-key-link">
+                    Get a free API key from Google AI Studio →
+                </a>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelConfig">Cancel</button>
+                <button class="btn-primary" id="saveConfig">Save & Connect</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <main class="main-container">
+
+        <!-- Hero Section -->
+        <section class="hero" id="heroSection">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Powered by Gemini AI
+            </div>
+            <h1 class="hero-title">
+                Your Personal<br>
+                <span class="gradient-text">AI Chef</span> at Your Service
+            </h1>
+            <p class="hero-subtitle">
+                Get personalized daily meal plans, nutrition insights, grocery lists, and budget analysis — all tailored to your preferences and powered by Google's Gemini AI.
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Recipes</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">Diet Types</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">∞</span>
+                    <span class="stat-label">Combinations</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Input Form -->
+        <section class="form-section" id="formSection">
+            <div class="form-card glass-card">
+                <div class="form-header">
+                    <h2>🍳 Plan My Day</h2>
+                    <p>Tell us about your preferences and we'll craft the perfect meal plan</p>
+                </div>
+
+                <div class="form-grid">
+                    <!-- Budget -->
+                    <div class="form-group">
+                        <label for="budget">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            Daily Budget (INR)
+                        </label>
+                        <div class="input-wrapper">
+                            <span class="input-prefix">₹</span>
+                            <input type="number" id="budget" min="100" max="10000" value="500" placeholder="500">
+                        </div>
+                        <div class="range-wrapper">
+                            <input type="range" id="budgetRange" min="100" max="5000" value="500" class="range-input">
+                            <div class="range-labels">
+                                <span>₹100</span>
+                                <span id="budgetDisplay">₹500</span>
+                                <span>₹5000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- People -->
+                    <div class="form-group">
+                        <label for="people">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            Number of People
+                        </label>
+                        <div class="people-selector">
+                            <button class="people-btn" id="peopleMinus">−</button>
+                            <div class="people-display">
+                                <span id="peopleCount">2</span>
+                                <small>people</small>
+                            </div>
+                            <button class="people-btn" id="peoplePlus">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Diet -->
+                    <div class="form-group">
+                        <label>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M12 8v4l3 3"/></svg>
+                            Dietary Preference
+                        </label>
+                        <div class="diet-selector">
+                            <button class="diet-btn active" data-diet="veg" id="dietVeg">
+                                <span class="diet-emoji">🥦</span>
+                                <span>Vegetarian</span>
+                            </button>
+                            <button class="diet-btn" data-diet="non-veg" id="dietNonVeg">
+                                <span class="diet-emoji">🍗</span>
+                                <span>Non-Veg</span>
+                            </button>
+                            <button class="diet-btn" data-diet="vegan" id="dietVegan">
+                                <span class="diet-emoji">🌿</span>
+                                <span>Vegan</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Cooking Time -->
+                    <div class="form-group">
+                        <label for="cookingTime">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            Available Cooking Time
+                        </label>
+                        <div class="time-selector">
+                            <button class="time-btn active" data-time="30" id="time30">
+                                <span>⚡ 30 min</span>
+                                <small>Quick</small>
+                            </button>
+                            <button class="time-btn" data-time="60" id="time60">
+                                <span>🕐 1 hour</span>
+                                <small>Medium</small>
+                            </button>
+                            <button class="time-btn" data-time="120" id="time120">
+                                <span>👨‍🍳 2 hours</span>
+                                <small>Gourmet</small>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Ingredients -->
+                    <div class="form-group full-width">
+                        <label for="ingredients">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+                            Available Ingredients
+                            <span class="label-hint">(comma separated)</span>
+                        </label>
+                        <div class="ingredients-input-wrapper">
+                            <textarea id="ingredients" placeholder="e.g., rice, dal, tomatoes, onions, potatoes, ginger, garlic, turmeric..." rows="3"></textarea>
+                            <div class="ingredient-chips" id="ingredientChips"></div>
+                        </div>
+                        <div class="quick-add-label">Quick add:</div>
+                        <div class="quick-ingredients">
+                            <button class="quick-btn" data-ing="rice">🍚 Rice</button>
+                            <button class="quick-btn" data-ing="dal">🫘 Dal</button>
+                            <button class="quick-btn" data-ing="wheat flour">🌾 Wheat</button>
+                            <button class="quick-btn" data-ing="potatoes">🥔 Potatoes</button>
+                            <button class="quick-btn" data-ing="tomatoes">🍅 Tomatoes</button>
+                            <button class="quick-btn" data-ing="onions">🧅 Onions</button>
+                            <button class="quick-btn" data-ing="chicken">🍗 Chicken</button>
+                            <button class="quick-btn" data-ing="eggs">🥚 Eggs</button>
+                            <button class="quick-btn" data-ing="paneer">🧀 Paneer</button>
+                            <button class="quick-btn" data-ing="milk">🥛 Milk</button>
+                        </div>
+                    </div>
+
+                    <!-- Special Preferences -->
+                    <div class="form-group full-width">
+                        <label for="preferences">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                            Special Preferences
+                            <span class="label-hint">(optional)</span>
+                        </label>
+                        <input type="text" id="preferences" placeholder="e.g., no spicy food, diabetic-friendly, high protein, low-carb, jain food...">
+                    </div>
+                </div>
+
+                <div class="form-submit">
+                    <button class="generate-btn" id="generateBtn">
+                        <span class="btn-content">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                            Generate My Meal Plan
+                        </span>
+                        <div class="btn-shimmer"></div>
+                    </button>
+                    <p class="form-hint">✨ AI will craft a complete personalized plan for you</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading State -->
+        <section class="loading-section" id="loadingSection" style="display:none">
+            <div class="loading-card glass-card">
+                <div class="cooking-animation">
+                    <div class="pot-container">
+                        <div class="pot">🍲</div>
+                        <div class="steam steam-1">〰</div>
+                        <div class="steam steam-2">〰</div>
+                        <div class="steam steam-3">〰</div>
+                    </div>
+                </div>
+                <h3 class="loading-title">Your AI Chef is Cooking...</h3>
+                <div class="loading-steps" id="loadingSteps">
+                    <div class="loading-step active" id="step1">
+                        <div class="step-dot"></div>
+                        <span>Analyzing your preferences & budget</span>
+                    </div>
+                    <div class="loading-step" id="step2">
+                        <div class="step-dot"></div>
+                        <span>Crafting breakfast, lunch & dinner plans</span>
+                    </div>
+                    <div class="loading-step" id="step3">
+                        <div class="step-dot"></div>
+                        <span>Calculating nutrition & cost estimates</span>
+                    </div>
+                    <div class="loading-step" id="step4">
+                        <div class="step-dot"></div>
+                        <span>Optimizing leftover ingredients</span>
+                    </div>
+                    <div class="loading-step" id="step5">
+                        <div class="step-dot"></div>
+                        <span>Generating grocery shopping list</span>
+                    </div>
+                </div>
+                <div class="loading-bar">
+                    <div class="loading-progress" id="loadingProgress"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Dashboard -->
+        <section class="results-section" id="resultsSection" style="display:none">
+
+            <!-- Summary Cards Row -->
+            <div class="summary-row" id="summaryRow">
+                <div class="summary-card" id="summaryBudget">
+                    <div class="summary-icon budget-icon">₹</div>
+                    <div class="summary-content">
+                        <span class="summary-label">Budget Used</span>
+                        <span class="summary-value" id="budgetUsedDisplay">—</span>
+                    </div>
+                    <div class="summary-badge" id="budgetBadge">—</div>
+                </div>
+                <div class="summary-card" id="summaryNutrition">
+                    <div class="summary-icon nutrition-icon">💪</div>
+                    <div class="summary-content">
+                        <span class="summary-label">Nutrition Score</span>
+                        <span class="summary-value" id="nutritionScoreDisplay">—</span>
+                    </div>
+                    <div class="score-ring" id="scoreRing"></div>
+                </div>
+                <div class="summary-card" id="summaryCookTime">
+                    <div class="summary-icon time-icon">⏱</div>
+                    <div class="summary-content">
+                        <span class="summary-label">Total Cook Time</span>
+                        <span class="summary-value" id="cookTimeDisplay">—</span>
+                    </div>
+                </div>
+                <div class="summary-card" id="summaryCalories">
+                    <div class="summary-icon calorie-icon">🔥</div>
+                    <div class="summary-content">
+                        <span class="summary-label">Est. Calories/day</span>
+                        <span class="summary-value" id="caloriesDisplay">—</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Meal Plan Tabs -->
+            <div class="meals-section glass-card" id="mealsCard">
+                <div class="meals-header">
+                    <h2>📋 Your Daily Meal Plan</h2>
+                    <div class="meal-tabs">
+                        <button class="meal-tab active" data-tab="breakfast" id="tabBreakfast">
+                            🌅 Breakfast
+                        </button>
+                        <button class="meal-tab" data-tab="lunch" id="tabLunch">
+                            ☀️ Lunch
+                        </button>
+                        <button class="meal-tab" data-tab="dinner" id="tabDinner">
+                            🌙 Dinner
+                        </button>
+                    </div>
+                </div>
+                <div class="meal-content" id="mealContent">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Bottom Grid: Grocery + Budget + Substitutions + Leftovers -->
+            <div class="bottom-grid">
+
+                <!-- Grocery List -->
+                <div class="grocery-card glass-card" id="groceryCard">
+                    <div class="card-header">
+                        <h3>🛒 Grocery Shopping List</h3>
+                        <button class="copy-btn" id="copyGrocery" title="Copy to clipboard">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            Copy
+                        </button>
+                    </div>
+                    <div class="grocery-list" id="groceryList">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Budget Analysis -->
+                <div class="budget-card glass-card" id="budgetCard">
+                    <div class="card-header">
+                        <h3>💰 Budget Analysis</h3>
+                    </div>
+                    <div class="budget-breakdown" id="budgetBreakdown">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Substitutions -->
+                <div class="substitutions-card glass-card" id="substitutionsCard">
+                    <div class="card-header">
+                        <h3>🔄 Ingredient Substitutions</h3>
+                    </div>
+                    <div class="substitutions-list" id="substitutionsList">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Leftover Optimization -->
+                <div class="leftover-card glass-card" id="leftoverCard">
+                    <div class="card-header">
+                        <h3>♻️ Leftover Optimization</h3>
+                    </div>
+                    <div class="leftover-list" id="leftoverList">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Nutrition Breakdown -->
+            <div class="nutrition-card glass-card" id="nutritionCard">
+                <div class="card-header">
+                    <h3>🥗 Detailed Nutrition Breakdown</h3>
+                    <span class="per-day-badge">Per Day Per Person</span>
+                </div>
+                <div class="nutrition-grid" id="nutritionGrid">
+                    <!-- Populated by JS -->
+                </div>
+                <div class="nutrition-tips" id="nutritionTips">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-row">
+                <button class="action-btn secondary" id="regenerateBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                    Regenerate Plan
+                </button>
+                <button class="action-btn primary" id="printBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                    Print / Save
+                </button>
+                <button class="action-btn secondary" id="newPlanBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    New Plan
+                </button>
+            </div>
+        </section>
+
+        <!-- Error Section -->
+        <section class="error-section" id="errorSection" style="display:none">
+            <div class="error-card glass-card">
+                <div class="error-icon">⚠️</div>
+                <h3 id="errorTitle">Something went wrong</h3>
+                <p id="errorMessage">Please check your API key and try again.</p>
+                <button class="btn-primary" id="errorRetry">Try Again</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>🍽️ SmartChef AI &mdash; Powered by <strong>Google Gemini</strong> &mdash; Made with ❤️ for smart cooking</p>
+    </footer>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
